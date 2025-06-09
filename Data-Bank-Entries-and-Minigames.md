@@ -8,7 +8,8 @@ Data Bank Entries have the following fields:
 * `"minigames"`: **optional**; if present this is an array of minigame objects, which are defined below.
 
 An example Data Bank Entry, without any minigames:
-```{
+```json
+{
   "icon": {
     "id": "datanessence:data_drive"
   },
@@ -25,7 +26,7 @@ As noted before, the `minigames` field is an array of minigame objects. You must
 
 Built-in minigame types as of alpha-earlygame13:
 * `datanessence:minesweeper`: a somewhat nonstandard variant of Minesweeper. Available parameters: `bombs` (integer) sets the bomb count; `size` (integer) sets the board size.
-* `datanessence:wires`: a connections puzzle. Available parameters: `tiles` (tile object array) determines what tiles are where on the board. A tile has the following fields:
+* `datanessence:wire`: a connections puzzle. Available parameters: `tiles` (tile object array) determines what tiles are where on the board. A tile has the following fields:
   * `x`: the X position of the tile.
   * `y`: the Y position of the tile.
   * `type`: integer determining tile type. 1 is a start point of a connection; 2 is an end point; and 3 is an intermediate midpoint.
@@ -41,7 +42,7 @@ Built-in minigame types as of alpha-earlygame13:
   * `color`: an array of 3 integers that set the R, G, and B of this color manipulation. Should be one of magenta `[255, 0, 255]`, cyan `[0, 255, 255]`, or yellow `[255, 255, 0]`.
 
 An example Data Tablet Entry with two minigames:
-```
+```json
 {
   "icon": {
     "id": "datanessence:fabricator"
