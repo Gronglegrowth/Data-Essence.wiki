@@ -13,7 +13,7 @@ Data Tablet Entries have the following fields:
   * `type`: the type of page. The following built-in ones exist:
     * `datanessence:text`: standard text page. Use the `text` component field to set what text to display.
     * `datanessence:item`: text page with an item display. The `text` field works as before. Set the `item` field's `id` to the desired item to display.
-    * `datanessence:crafting`: displays up to 4 recipes, as well as an optional `text` field. `recipes` is an array populated with recipe ids. Note that the data tablet can not display all recipe types; typically only DnE recipe types, and vanilla crafting and smelting, are valid.
+    * `datanessence:crafting`: displays an array of recipes, as well as an optional `text` field. `recipes` is an array populated with recipe ids. Note that the data tablet can not display all recipe types; typically only DnE recipe types, and vanilla crafting and smelting, are valid.
     * `datanessence:multiblock`: displays a Databank multiblock with an in-world-preview button. The `multiblock` field should be set to the id of the desired Databank multiblock.
 * `"completion_stages"`: **optional** array of completion stage objects, which allows for an entry to dynamically change its contents based on advancements. Critical entries will not count as unlocked until all completion stages have been achieved. A completion stage has the following fields:
   * `completion_advancements`: array of advancement ids required for this stage to be considered complete.
