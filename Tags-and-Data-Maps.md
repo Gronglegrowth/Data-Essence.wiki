@@ -3,6 +3,8 @@ DnE includes some custom tags often used to define behavior, or a certain qualit
 
 ## Block Tags
 * `hammer_and_chisel_collectable`: These blocks can be instamined with the Hammer and Chisel item. Usually reserved for obsidian-like blocks.
+* `scannable_ores`: These blocks will appear when scanning with the Mineral-Finding Rod. By default contains `c:ores` and all Essence Crystals.
+* `structure_protector_ignored`: These blocks will not be protected by Structure Protectors. By default this is reserved for structure puzzle elements, and the Structure Protector itself.
 
 ## Item Tags
 * `explosive_material`: These items can be used for sparking explosions - right now this is only used for Essence Bomb making.
