@@ -1,3 +1,4 @@
+## Overview
 Data Bank Entries are what is shown in a Data Bank's gui to unlock new Data Tablet Entries. They determine the tier of that entry, and, if the field is present, also determine what minigames must be completed to unlock it. These **must** be located in `<datapack root>/data/<your namespace>/datanessence/data_tablet/data_bank_entries/`. It is also recommended to split them into tier subfolders, e.g. `tier_1` or `tier_2` for neatness.
 
 Data Bank Entries have the following fields:
@@ -7,6 +8,7 @@ Data Bank Entries have the following fields:
 * `"entry"`: the id of the Data Tablet Entry that this unlocks.
 * `"minigames"`: **optional**; if present this is an array of minigame objects, which are defined below.
 
+### Example
 An example Data Bank Entry, without any minigames:
 ```json
 {
@@ -22,25 +24,57 @@ An example Data Bank Entry, without any minigames:
 ```
 
 ***
-As noted before, the `minigames` field is an array of minigame objects. You must always define the `type` of minigame, but some types have additional parameters.
+## Minigames
+As noted before, the `minigames` field is an array of minigame objects. You must always define the `type` of minigame, but several types have additional fields. This list was last updated as of alpha-song_of_the_factory10:
 
-Built-in minigame types as of alpha-earlygame13:
-* `datanessence:minesweeper`: a somewhat nonstandard variant of Minesweeper. Available parameters: `bombs` (integer) sets the bomb count; `size` (integer) sets the board size.
-* `datanessence:wire`: a connections puzzle. Available parameters: `tiles` (tile object array) determines what tiles are where on the board. A tile has the following fields:
-  * `x`: the X position of the tile.
-  * `y`: the Y position of the tile.
-  * `type`: integer determining tile type. 1 is a start point of a connection; 2 is an end point; and 3 is an intermediate midpoint.
-  * `essence`: integer determining what sprite set and line color to use for this tile. From 0 to 3, they are Industrial, Lunar, Natural, and Exotic.
-* `datanessence:traces`: a flow puzzle. Available parameters: `size` (integer) sets the board size; `tiles` (tile object array) determines what tiles are where on the board. A tile has the following fields:
-  * `x`: the X position of the tile.
-  * `y`: the Y position of the tile.
-  * `type`: integer determining tile type. 1 is a start point of a connection; 2 is an end point.
-  * `essence`: integer determining what sprite set and line color to use for this tile. From 0 to 3, they are Industrial, Lunar, Natural, and Exotic.
-* `datanessence:color_mixing`: a puzzle based on CMYK color mixing. Available parameters: `colorLevels` (integer) sets how many notches the intensity slider has; `maxManipulations` (integer) sets move count; `startColor` (integer array) the 3 integers determine R, G, and B of the starting color; `colorManipulations` (color manipulation object array) determines the color the player needs to mix - not always the only way of getting that particular color;  A color manipulation has the following fields:
-  * `maxIntensity`: integer, should be the same as `colorLevels`.
-  * `intensity`: integer, what the intensity slider has been set to for this manipulation.
-  * `color`: an array of 3 integers that set the R, G, and B of this color manipulation. Should be one of magenta `[255, 0, 255]`, cyan `[0, 255, 255]`, or yellow `[255, 255, 0]`.
+### Built-in Minigame Types
+#### Minesweeper
+* Description: A somewhat nonstandard variant of minesweeper. Boards are randomly-generated based on given size and bomb count.
+* Type: `datanessence:minesweeper`
+* Minesweeper Field `bombs`: Integer, sets the bomb count.
+* Minesweeper Field `size`: Integer, sets the radius of the board (e.g. entering 2 would give you a 5x5 board).
 
+#### Wandering Wires
+* Description: The player must connect nodes of matching Essence types from start nodes to end nodes without overlapping, using intermediate nodes as necessary.
+* Type: `datanessence:wire`
+* Wires Field `tiles`: An array of Tiles; sets which pieces are where on the board.
+  * Tile Field `type`: Integer, may be `1` (start node), `2` (end node), `3` (intermediate node).
+  * Tile Field `x`: Integer, the X coordinate of the tile.
+  * Tile Field `y`: Integer, the Y coordinate of the tile.
+  * Tile Field `essence`: Integer, defines what sprite set, line color, and color symbol to use for this tile. Zero-indexed, they map to Industrial, Lunar, Living, and Prime.
+
+#### Essence Flow
+* Description: A flow puzzle, involving Essence types.
+* Type: `datanessence:traces`
+* Traces Field `size`: Integer, sets the radius of the board (e.g. entering 2 would give you a 5x5 board).
+* Traces Field `tiles`: An array of Tiles; sets which pieces are where on the board.
+  * Tile Field `type`: Integer, may be `1` (start node), `2` (end node).
+  * Tile Field `x`: Integer, the X coordinate of the tile.
+  * Tile Field `y`: Integer, the Y coordinate of the tile.
+  * Tile Field `essence`: Integer, defines what sprite set, line color, and color symbol to use for this tile. Zero-indexed, they map to Industrial, Lunar, Living, and Prime.
+
+#### Shifting Hues
+* Description: A puzzle based on CMYK color mixing, where the player has to create a target color from a limited quantity of Cyan, Magenta, and Yellow primaries. The order of the colors matters, as does what the intensity slider is set to. _This puzzle will be bypassed if the player has color assist mode on!_
+* Type: `datanessence:color_mixing`
+* Color Mixing Field `colorLevels`: Integer, sets how many notches the intensity slider has.
+* Color Mixing Field `maxManipulations`: Integer, sets the move count - if this is exceeded the player will need to restart.
+* Color Mixing Field `startColor`: Integer array, sets the RGB of the initial color. This is typically [255,255,255] (white).
+* Color Mixing Field `colorManipulations`: Array of Color Manipulations, ultimately determining both the color the player needs to mix and the "intended solution" (but not necessarily the only one).
+  * Color Manipulation Field `maxIntensity`: Integer, should be the same as `colorLevels`.
+  * Color Manipulation Field `intensity`: Integer, which notch the intensity slider is set to for this manipulation.
+  * Color Manipulation Field `color`: Integer array, sets the RGB of this color manipulation. Must be one of cyan `[0, 255, 255]`, magenta `[255, 0, 255]`, or yellow `[255, 255, 0]`.
+
+#### Luminous Redirection
+* Description: A typical use-mirrors-to-redirect-lasers puzzle, featuring a simple color mixing mechanic following the additive rule of light (RGB).
+* Type: `datanessence:laser`
+* Laser Field `tiles`: An array of Tiles; sets which pieces are where on the board.
+  * Tile Field `x`: Integer, the X coordinate of the tile.
+  * Tile Field `y`: Integer, the Y coordinate of the tile.
+  * Tile Field `color`: String, the color of the tile. One of `red`, `green`, `blue`, `cyan`, `magenta`, `yellow`, `white`. Only used for Emitters, Goals, and Filters.
+  * Tile Field `type`: String, the piece type. One of `emitter`, `goal`, `mirror`, `splitter`, `prism`, `filter`, `wall`.
+  * Tile Field `rotation`: String, the rotation of the piece. One of `up`, `down`, `left`, `right`.
+
+### Example
 An example Data Tablet Entry with two minigames:
 ```json
 {
